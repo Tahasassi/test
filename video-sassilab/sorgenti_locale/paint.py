@@ -41,7 +41,7 @@ def words(p):
     a,_=load(p);R,G=a[...,0],a[...,1];red=(G<R*.6)
     cov=np.where(red,R/max(1e-3,REDC[0]),R/1.1504);return np.clip(cov,0,1).astype(np.float32),np.where(red[...,None],np.array(REDC,np.float32),np.array([1.1504,1.0928,.9888],np.float32))
 REDC=(1.0137,.039,.0325)
-def paint(rgb,tx,boil,ex=1.0,strength=1.0,hr=None):
+def paint(rgb,tx,boil,ex=1.0,strength=1.0,hr=None,show=1.0):
     if hr is not None:
         # take the words out of the render, paint the wall behind them, then lay the sharp ones on top
         cv,col=hr;hh,ww=rgb.shape[:2];tx=cv2.resize(cv,(ww,hh),interpolation=cv2.INTER_AREA);fd=float(cv.max());C=cv2.resize(col*(cv[...,None]>.01),(ww,hh),interpolation=cv2.INTER_AREA)/np.maximum(cv2.resize((cv>.01).astype(np.float32),(ww,hh),interpolation=cv2.INTER_AREA),1e-3)[...,None]
@@ -60,7 +60,7 @@ def paint(rgb,tx,boil,ex=1.0,strength=1.0,hr=None):
     o[...,0]+=.012*s2*lum[...,0];o[...,2]-=.012*s2*lum[...,0]
     # the words stay sharp, with a hint of the same paint
     if hr is not None:
-        cv,col=hr;o=o*(1-.42*np.clip(cv2.GaussianBlur(cv,(0,0),9)*1.3,0,1)[...,None]);T=cv[...,None];A=tone(col);o=o*(1-T)+(A*(1+.03*s2[...,None])+.014*lit[...,None])*T
+        cv,col=hr;cv=cv*show;o=o*(1-.42*np.clip(cv2.GaussianBlur(cv,(0,0),9)*1.3,0,1)[...,None]);T=cv[...,None];A=tone(col);o=o*(1-T)+(A*(1+.03*s2[...,None])+.014*lit[...,None])*T
     elif tx.max()>.02:
         fade=float(tx.max());S=cv2.GaussianBlur(cv2.resize(tx/fade,(1080,1920),interpolation=cv2.INTER_CUBIC),(0,0),2.0);S=np.clip((S-.5)*3.2+.5,0,1);T=(S*fade)[...,None]
         w=np.clip(tx/fade,0,1)**3;A=cv2.GaussianBlur(im*w[...,None],(0,0),1.5)/(cv2.GaussianBlur(w,(0,0),1.5)[...,None]+1e-3);A=cv2.resize(np.clip(A,0,1),(1080,1920),interpolation=cv2.INTER_LINEAR);o=o*(1-T)+(A*(1+.018*s2[...,None])+.012*lit[...,None])*T

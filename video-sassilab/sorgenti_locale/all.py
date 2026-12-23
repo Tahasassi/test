@@ -15,7 +15,7 @@ B=lambda i:(i//3)%124
 def hr(i):
     p=f'loc/w/{i:04d}.exr';return words(p) if os.path.exists(p) else None
 def frame(i):
-    m=paint(*load(f'loc/r/{i:04d}.exr'),B(i),hr=hr(i));t=i/FPS
+    m=paint(*load(f'loc/r/{i:04d}.exr'),B(i),hr=hr(i),show=float(np.clip((15.27-i/FPS)/.27,0,1)));t=i/FPS
     if t>3.9:
         x,y,z=cam(t);s=960/TF/(PY-y);w,h=SW*s,SH*s;cx=540-x*s;cy=960-(pz-z)*s
         if w>14:
