@@ -1,0 +1,68 @@
+<!doctype html><meta charset=utf-8>
+<style>
+@font-face{font-family:DM;src:url(/nm/@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2)}
+@font-face{font-family:DM;font-style:italic;src:url(/nm/@fontsource/dm-serif-display/files/dm-serif-display-latin-400-italic.woff2)}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:"Inter Display",Inter;color:#f4eee2}
+.sc{position:absolute;inset:0;overflow:hidden;display:none;transform-origin:50% 50%}
+#gl{position:absolute;inset:0;z-index:5;display:none}
+.t{position:absolute;left:84px;right:84px;z-index:9}
+.w{display:inline-block;white-space:pre;will-change:transform}
+.s{font-weight:600;font-size:58px;letter-spacing:-.025em;line-height:1.12}
+.b{font-family:DM;font-size:172px;line-height:.92;letter-spacing:-.025em}
+.r{color:#e0262a}i,.i{font-style:italic}.c{text-align:center}
+.dark{background:radial-gradient(90% 60% at 50% 60%,#3a0709 0,#150405 55%,#070203 100%)}
+.cream{background:radial-gradient(90% 70% at 40% 30%,#f8f3e9 0,#eee6d6 65%,#dccfb8 100%);color:#130d0c}
+.red{background:radial-gradient(80% 60% at 50% 45%,#dd2226 0,#b81519 55%,#76090c 100%)}
+.cream .r{color:#c81e1e}
+.card{position:absolute;background:#fff;border-radius:36px;box-shadow:0 60px 110px -30px #3a1a1055,0 10px 30px #3a1a1022;color:#17110f}
+#grain{position:absolute;left:-200px;top:-200px;width:1500px;height:2400px;background:url(grain.png);mix-blend-mode:overlay;opacity:.13;z-index:50}
+#vig{position:absolute;inset:0;z-index:49;background:radial-gradient(75% 62% at 50% 50%,#0000 60%,#0006 100%)}
+.br{position:absolute;border-radius:26px;overflow:hidden;background:#1a1413;box-shadow:0 70px 120px -30px #2a0d0a99,0 14px 34px #2a0d0a44;transform-origin:50% 50%}
+.br .bar{height:46px;display:flex;gap:11px;align-items:center;padding-left:22px;background:#241c1a}.br .bar b{width:14px;height:14px;border-radius:9px;background:#c81e1e}.br .bar b+b{background:#6d5f58}
+.br canvas{display:block;width:100%}
+.g{position:absolute;background:#d9d2c8}
+
+#world,#front{position:absolute;inset:0;overflow:hidden}
+.k{position:absolute;white-space:nowrap;font-family:DM;line-height:1;letter-spacing:-.035em}
+.l{position:absolute;top:362px;left:84px;right:84px;font-weight:600;font-size:62px;letter-spacing:-.03em;line-height:1.12;text-shadow:0 3px 22px #000a}
+.lui{text-align:right}
+.scr{position:absolute;inset:0;background:#f3efe9;color:#1a1412}
+#hud{position:absolute;left:84px;right:84px;top:216px;height:108px;border-radius:50px;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 38px;font-weight:700;font-size:46px;letter-spacing:-.025em;background:#120808e6;box-shadow:0 0 0 2px #ffffff2b,0 20px 50px #0007;color:#fff6ea;overflow:hidden}
+#hud b{position:relative;min-width:112px;height:80px;border-radius:40px;background:#c81e1e;display:grid;place-items:center;font-size:52px;font-variant-numeric:tabular-nums}
+#hbar{position:absolute;left:0;top:0;bottom:0;background:#c81e1e55}
+.res{padding:30px 34px;border-radius:30px;background:#fff;margin:0 34px 22px;font-size:30px;font-weight:600;color:#8b7f76}
+.nt{position:absolute;background:#fffaf2;color:#17110f;border-radius:38px;padding:26px 36px;font-weight:700;font-size:38px;letter-spacing:-.02em;box-shadow:0 34px 70px #0008;display:flex;gap:22px;align-items:center;white-space:nowrap;z-index:12}
+.nt small{display:block;font-size:27px;color:#8b7f76;font-weight:600}
+.ok{width:62px;height:62px;border-radius:50%;background:#1d8a4b;display:grid;place-items:center;flex:none}
+.btn{position:absolute;left:44px;right:44px;height:112px;border-radius:60px;background:#c81e1e;color:#fff6ea;display:grid;place-items:center;font-weight:700;font-size:42px;letter-spacing:-.02em}
+.tap{position:absolute;width:110px;height:110px;border-radius:50%;background:#fff9;border:5px solid #fff;margin:-55px 0 0 -55px;opacity:0}
+
+#card{position:absolute;left:64px;top:500px;width:952px;height:880px;border-radius:52px;background:#fffaf2;color:#17110f;padding:46px 52px;box-shadow:0 70px 130px -10px #000d,0 10px 40px #0007;z-index:5;transform-origin:50% 40%}
+.st{fill:#e2d9cd;margin-right:10px}
+#tx{white-space:pre-wrap;font-weight:600;font-size:60px;line-height:1.235;letter-spacing:-.032em;margin-top:26px;height:460px}
+#tx i{color:#c81e1e;font-style:normal}#cur{display:inline-block;width:5px;height:58px;background:#c81e1e;vertical-align:-9px;margin-left:5px}
+.hh{position:absolute;left:0;right:0;text-align:center;font-family:DM;line-height:.95;letter-spacing:-.03em;white-space:nowrap}
+</style><body><div id=stage><div id=world style="color:#f4eee2">
+<canvas id=bg width=1080 height=1920 style="position:absolute;inset:0;z-index:0"></canvas>
+<div class="hh i" id=nes style="top:455px;font-size:262px;z-index:1;color:#e0262a">Nessuno</div>
+<div class="hh i" id=bas style="top:815px;font-size:315px;z-index:1">e basta.</div>
+<canvas id=fg width=1080 height=1920 style="position:absolute;inset:0;z-index:3"></canvas>
+<div class=hh id=h1 style="top:235px;font-size:108px;z-index:4;text-shadow:0 6px 40px #000b">La recensione<br>che <i style="color:#ff3b3e">non leggerai mai.</i></div>
+<div class=hh id=h2 style="top:225px;font-size:122px;z-index:4;text-shadow:0 6px 40px #000b">Lo stesso sabato.<br><i>Con un sito.</i></div>
+<div class=hh id=dir style="top:1010px;font-size:190px;z-index:6;text-shadow:0 20px 70px #000">te lo dirà.</div>
+<div class=hh id=van style="top:330px;font-size:190px;z-index:6">Se ne vanno</div>
+<div id=card><div style="display:flex;align-items:center;gap:24px;font-weight:700;font-size:38px;letter-spacing:-.02em"><span id=av style="width:84px;height:84px;border-radius:50%;background:#d8cdbf;display:grid;place-items:center;font-family:DM;font-size:50px;color:#7d7269">?</span><span><span id=who></span><small id=sub style="display:block;font-size:29px;font-weight:500;color:#8b7f76;margin-top:4px"></small></span></div>
+<div id=ss style="display:flex;margin-top:26px"><svg class=st viewBox="0 0 24 24" width=92 height=92><path d="M12 2.2l3 6.5 7.1.8-5.300 4.800 1.500 7L12 17.700 5.700 21.300l1.500-7L1.900 9.500 9 8.700z"/></svg><svg class=st viewBox="0 0 24 24" width=92 height=92><path d="M12 2.2l3 6.5 7.1.8-5.300 4.800 1.500 7L12 17.700 5.700 21.300l1.500-7L1.900 9.500 9 8.700z"/></svg><svg class=st viewBox="0 0 24 24" width=92 height=92><path d="M12 2.2l3 6.5 7.1.8-5.300 4.800 1.500 7L12 17.700 5.700 21.300l1.500-7L1.900 9.500 9 8.700z"/></svg><svg class=st viewBox="0 0 24 24" width=92 height=92><path d="M12 2.2l3 6.5 7.1.8-5.300 4.800 1.500 7L12 17.700 5.700 21.300l1.500-7L1.900 9.500 9 8.700z"/></svg><svg class=st viewBox="0 0 24 24" width=92 height=92><path d="M12 2.2l3 6.5 7.1.8-5.300 4.800 1.500 7L12 17.700 5.700 21.300l1.500-7L1.900 9.500 9 8.700z"/></svg></div><div id=tx><span id=tt></span><span id=cur></span></div>
+<div style="position:absolute;right:46px;bottom:40px;display:flex;align-items:center;gap:40px;font-weight:700;font-size:40px"><span id=ann style="color:#8b7f76">Elimina</span><span id=pb style="background:#c81e1e;color:#fff6ea;border-radius:60px;padding:24px 46px">Pubblica</span></div><div class=tap id=tp style="z-index:3;background:#17110f40;border-color:#17110f99"></div></div>
+<div class=nt id=n4 style="left:250px;top:1385px"><span class=ok><svg width=34 height=34 viewBox="0 0 24 24" fill=none stroke=#fff stroke-width=3.6 stroke-linecap=round stroke-linejoin=round><path d="M4 13l5 5L20 6"/></svg></span><span>Tavolo per 6 confermato<small>prenotato dal tuo sito · sabato 20:30</small></span></div>
+</div>
+<div class="sc cream" id=sassi>
+ <div style="position:absolute;left:84px;right:84px;top:236px;display:flex;justify-content:space-between;font-size:30px;font-weight:600" id=hd><span>Ferrara → Tutta Italia</span><span>@sassilab.it</span></div>
+ <div id=ln style="position:absolute;left:84px;top:296px;height:3px;background:#130d0c"></div>
+ <img id=lg src=logo.png style="position:absolute;left:84px;top:392px;width:912px">
+ <div class=t style="top:760px"><div class="b w" id=f1 style="font-size:250px;display:block">Fatti</div><div class="b i r w" id=f2 style="font-size:250px;margin-top:-10px;display:block">trovare.</div></div>
+ <div id=sv style="position:absolute;left:84px;right:84px;top:1270px;display:grid;grid-template-columns:1fr 1fr;column-gap:40px;font-size:40px;font-weight:600;letter-spacing:-.02em"></div>
+ <div id=cta style="position:absolute;left:84px;top:1480px;background:#c81e1e;color:#fff6ea;border-radius:70px;padding:30px 52px;font-weight:700;font-size:46px;letter-spacing:-.02em">Scrivici in DM</div>
+</div>
+
+<div id=vig></div><div id=grain></div></div><script type=module src=main.js></script>
