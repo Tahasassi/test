@@ -28,9 +28,28 @@ def lic(n,vx,vy,L):
             u=cv2.remap(vx,x,y,cv2.INTER_NEAREST,borderMode=cv2.BORDER_REFLECT);v=cv2.remap(vy,x,y,cv2.INTER_NEAREST,borderMode=cv2.BORDER_REFLECT);x+=s*1.6*u;y+=s*1.6*v;o+=cv2.remap(n,x,y,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
     return o/(2*L+1)
 _c=np.random.default_rng(1).normal(size=(1920,1080)).astype(np.float32);yy,xx=np.mgrid[0:1920,0:1080];CANV=(np.sin(xx*2*np.pi/5)+np.sin(yy*2*np.pi/5))*.5+cv2.GaussianBlur(_c,(0,0),1)*.8
-def paint(rgb,tx,boil,ex=1.0,strength=1.0):
-    im=tone(rgb,ex);h,w=im.shape[:2];r=max(3,round(w/540*5*strength));m=kuwa(im,r);m=kuwa(m,max(2,r//2))
-    m=cv2.resize(m,(1080,1920),interpolation=cv2.INTER_CUBIC);vx,vy,an=flow(m,7);vx,vy=vx.astype(np.float32),vy.astype(np.float32)
+def drag(m,vx,vy,L):
+    # pull the colour along the edges, as a brush would: smooths the pixel steps
+    h,w=m.shape[:2];gy,gx=np.mgrid[0:h,0:w].astype(np.float32);o=m.copy()
+    for s in(-1,1):
+        x,y=gx.copy(),gy.copy();px,py_=vx*s,vy*s
+        for i in range(L):
+            u=cv2.remap(vx,x,y,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT);v=cv2.remap(vy,x,y,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT);g=np.where(u*px+v*py_<0,-1,1).astype(np.float32);u*=g;v*=g;px,py_=u,v;x+=1.6*u;y+=1.6*v;o+=cv2.remap(m,x,y,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
+    return o/(2*L+1)
+def words(p):
+    # coverage and colour of the lettering from the full-size pass
+    a,_=load(p);R,G=a[...,0],a[...,1];red=(G<R*.6)
+    cov=np.where(red,R/max(1e-3,REDC[0]),R/1.1504);return np.clip(cov,0,1).astype(np.float32),np.where(red[...,None],np.array(REDC,np.float32),np.array([1.1504,1.0928,.9888],np.float32))
+REDC=(1.0137,.039,.0325)
+def paint(rgb,tx,boil,ex=1.0,strength=1.0,hr=None):
+    if hr is not None:
+        # take the words out of the render, paint the wall behind them, then lay the sharp ones on top
+        cv,col=hr;hh,ww=rgb.shape[:2];tx=cv2.resize(cv,(ww,hh),interpolation=cv2.INTER_AREA);fd=float(cv.max());C=cv2.resize(col*(cv[...,None]>.01),(ww,hh),interpolation=cv2.INTER_AREA)/np.maximum(cv2.resize((cv>.01).astype(np.float32),(ww,hh),interpolation=cv2.INTER_AREA),1e-3)[...,None]
+        un=np.maximum(rgb-tx[...,None]*C,0)/np.maximum(1-tx,.25)[...,None];im=tone(un,ex);M=(cv2.dilate(tx/max(fd,1e-3),np.ones((5,5)))>.03).astype(np.uint8);ip=cv2.inpaint((im*255).astype(np.uint8),M,4,cv2.INPAINT_TELEA).astype(np.float32)/255;a=np.clip((fd-.2)/.5,0,1)*cv2.GaussianBlur(M.astype(np.float32),(0,0),1)[...,None];im=im*(1-a)+ip*a
+    else:im=tone(rgb,ex)
+    im=im.astype(np.float32);h,w=im.shape[:2];r=max(3,round(w/540*5*strength));m=kuwa(im,r);m=kuwa(m,max(2,r//2))
+    m=cv2.GaussianBlur(cv2.resize(m,(1080,1920),interpolation=cv2.INTER_CUBIC),(0,0),1.5);vx,vy,an=flow(m,7);vx,vy=vx.astype(np.float32),vy.astype(np.float32)
+    m=drag(m,vx,vy,5);m=np.clip(m+.9*(m-cv2.GaussianBlur(m,(0,0),2.4)),0,1)
     # calm areas get a slow hand-made direction instead of noise
     cal=np.clip(an*1.6-.25,0,1);a0=.55+.5*np.sin(xx/310+boil*.0)+.45*np.cos(yy/260);vx=(vx*np.sign(vx+1e-6)*cal+np.cos(a0)*(1-cal)).astype(np.float32);vy=(vy*np.sign(vy*1.0+1e-6)*cal*np.where(True,1,1)+np.sin(a0)*(1-cal)).astype(np.float32);nn=np.hypot(vx,vy)+1e-6;vx/=nn;vy/=nn
     R=np.random.default_rng(100+boil);n=cv2.resize(R.normal(size=(960,540)).astype(np.float32),(1080,1920),interpolation=cv2.INTER_LINEAR);s=lic(n,vx,vy,13);s/=s.std()+1e-6
@@ -40,8 +59,11 @@ def paint(rgb,tx,boil,ex=1.0,strength=1.0):
     # colour variation between strokes
     o[...,0]+=.012*s2*lum[...,0];o[...,2]-=.012*s2*lum[...,0]
     # the words stay sharp, with a hint of the same paint
-    if tx.max()>.02:
-        T=cv2.resize(tx,(1080,1920),interpolation=cv2.INTER_CUBIC);T=np.clip((T-.5)*3+.5,0,1)[...,None];A=cv2.resize(im,(1080,1920),interpolation=cv2.INTER_CUBIC);o=o*(1-T)+(A*(1+.018*s2[...,None])+.012*lit[...,None])*T
+    if hr is not None:
+        cv,col=hr;o=o*(1-.42*np.clip(cv2.GaussianBlur(cv,(0,0),9)*1.3,0,1)[...,None]);T=cv[...,None];A=tone(col);o=o*(1-T)+(A*(1+.03*s2[...,None])+.014*lit[...,None])*T
+    elif tx.max()>.02:
+        fade=float(tx.max());S=cv2.GaussianBlur(cv2.resize(tx/fade,(1080,1920),interpolation=cv2.INTER_CUBIC),(0,0),2.0);S=np.clip((S-.5)*3.2+.5,0,1);T=(S*fade)[...,None]
+        w=np.clip(tx/fade,0,1)**3;A=cv2.GaussianBlur(im*w[...,None],(0,0),1.5)/(cv2.GaussianBlur(w,(0,0),1.5)[...,None]+1e-3);A=cv2.resize(np.clip(A,0,1),(1080,1920),interpolation=cv2.INTER_LINEAR);o=o*(1-T)+(A*(1+.018*s2[...,None])+.012*lit[...,None])*T
     return np.clip(o,0,1)
 if __name__=='__main__':
     ims=[]
