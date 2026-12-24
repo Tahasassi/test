@@ -1,0 +1,82 @@
+<!doctype html><meta charset=utf-8>
+<style>
+@font-face{font-family:DM;src:url(/nm/@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2)}
+@font-face{font-family:DM;font-style:italic;src:url(/nm/@fontsource/dm-serif-display/files/dm-serif-display-latin-400-italic.woff2)}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:"Inter Display",Inter;color:#f4eee2}
+.sc{position:absolute;inset:0;overflow:hidden;display:none;transform-origin:50% 50%}
+#gl{position:absolute;inset:0;z-index:5;display:none}
+.t{position:absolute;left:84px;right:84px;z-index:9}
+.w{display:inline-block;white-space:pre;will-change:transform}
+.s{font-weight:600;font-size:58px;letter-spacing:-.025em;line-height:1.12}
+.b{font-family:DM;font-size:172px;line-height:.92;letter-spacing:-.025em}
+.r{color:#e0262a}i,.i{font-style:italic}.c{text-align:center}
+.dark{background:radial-gradient(90% 60% at 50% 60%,#3a0709 0,#150405 55%,#070203 100%)}
+.cream{background:radial-gradient(90% 70% at 40% 30%,#f8f3e9 0,#eee6d6 65%,#dccfb8 100%);color:#130d0c}
+.red{background:radial-gradient(80% 60% at 50% 45%,#dd2226 0,#b81519 55%,#76090c 100%)}
+.cream .r{color:#c81e1e}
+.card{position:absolute;background:#fff;border-radius:36px;box-shadow:0 60px 110px -30px #3a1a1055,0 10px 30px #3a1a1022;color:#17110f}
+#grain{position:absolute;left:-200px;top:-200px;width:1500px;height:2400px;background:url(grain.png);mix-blend-mode:overlay;opacity:.13;z-index:50}
+#vig{position:absolute;inset:0;z-index:49;background:radial-gradient(75% 62% at 50% 50%,#0000 60%,#0006 100%)}
+.br{position:absolute;border-radius:26px;overflow:hidden;background:#1a1413;box-shadow:0 70px 120px -30px #2a0d0a99,0 14px 34px #2a0d0a44;transform-origin:50% 50%}
+.br .bar{height:46px;display:flex;gap:11px;align-items:center;padding-left:22px;background:#241c1a}.br .bar b{width:14px;height:14px;border-radius:9px;background:#c81e1e}.br .bar b+b{background:#6d5f58}
+.br canvas{display:block;width:100%}
+.g{position:absolute;background:#d9d2c8}
+
+#world,#front{position:absolute;inset:0;overflow:hidden}
+.k{position:absolute;white-space:nowrap;font-family:DM;line-height:1;letter-spacing:-.035em}
+.l{position:absolute;top:362px;left:84px;right:84px;font-weight:600;font-size:62px;letter-spacing:-.03em;line-height:1.12;text-shadow:0 3px 22px #000a}
+.lui{text-align:right}
+.scr{position:absolute;inset:0;background:#f3efe9;color:#1a1412}
+#hud{position:absolute;left:84px;right:84px;top:216px;height:108px;border-radius:50px;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 38px;font-weight:700;font-size:46px;letter-spacing:-.025em;background:#120808e6;box-shadow:0 0 0 2px #ffffff2b,0 20px 50px #0007;color:#fff6ea;overflow:hidden}
+#hud b{position:relative;min-width:112px;height:80px;border-radius:40px;background:#c81e1e;display:grid;place-items:center;font-size:52px;font-variant-numeric:tabular-nums}
+#hbar{position:absolute;left:0;top:0;bottom:0;background:#c81e1e55}
+.res{padding:30px 34px;border-radius:30px;background:#fff;margin:0 34px 22px;font-size:30px;font-weight:600;color:#8b7f76}
+.nt{position:absolute;background:#fffaf2;color:#17110f;border-radius:38px;padding:26px 36px;font-weight:700;font-size:38px;letter-spacing:-.02em;box-shadow:0 34px 70px #0008;display:flex;gap:22px;align-items:center;white-space:nowrap;z-index:12}
+.nt small{display:block;font-size:27px;color:#8b7f76;font-weight:600}
+.ok{width:62px;height:62px;border-radius:50%;background:#1d8a4b;display:grid;place-items:center;flex:none}
+.btn{position:absolute;left:44px;right:44px;height:112px;border-radius:60px;background:#c81e1e;color:#fff6ea;display:grid;place-items:center;font-weight:700;font-size:42px;letter-spacing:-.02em}
+.tap{position:absolute;width:110px;height:110px;border-radius:50%;background:#fff9;border:5px solid #fff;margin:-55px 0 0 -55px;opacity:0}
+</style><body><div id=stage>
+<div id=world>
+<canvas id=bg width=1080 height=1920 style="position:absolute;inset:0;z-index:0"></canvas>
+<div class="k r i" data-w="chiuso 2 3" data-s=chiuso style="left:70px;right:0;text-align:center;top:500px;font-size:285px;z-index:1"></div>
+<div class="k i" data-w="tu 5 6" data-s=tu style="left:0;right:0;text-align:center;top:1075px;font-size:480px;z-index:1"></div>
+<div class="k r i" data-w="cerco 8 9" data-s=cerco style="left:0;right:0;text-align:center;top:415px;font-size:440px;z-index:1"></div>
+<div class="k i" data-w="altro 3 4" data-s=altro style="left:0;right:0;text-align:center;top:450px;font-size:222px;z-index:1"></div>
+<div class="k r i" data-w="bello 3 4" data-s=bello style="left:0;right:0;text-align:center;top:425px;color:#ffe3bb;font-size:400px;z-index:1"></div>
+<canvas id=fg width=1080 height=1920 style="position:absolute;inset:0;z-index:3"></canvas>
+<div style="position:absolute;inset:0;perspective:2200px;z-index:4"><div id=ph style="position:absolute;left:220px;top:700px;width:640px;height:1300px;border-radius:92px;background:#0b0909;padding:20px;box-shadow:0 90px 150px #000c,inset 0 0 0 3px #7a6f69"><div style="position:relative;height:100%;border-radius:74px;overflow:hidden;background:#f3efe9">
+ <div class=scr id=s1><div style="margin:110px 34px 34px;height:104px;border-radius:60px;background:#fff;box-shadow:0 8px 26px #0002;display:flex;align-items:center;gap:20px;padding:0 34px;font-size:38px;font-weight:500"><svg width=40 height=40 viewBox="0 0 24 24" fill=none stroke=#c81e1e stroke-width=2.8 stroke-linecap=round><circle cx=10.5 cy=10.5 r=7 /><path d="M16 16l6 6"/></svg><span id=ty></span></div><div id=rs><div class=res style="color:#17110f;font-size:36px">Nessun sito web<div style="font-size:28px;color:#8b7f76;margin-top:8px">per «La tua attività»</div></div><div class=res>Orari: non disponibili</div><div class=res>Menù: non disponibile</div><div class=res>Foto: nessuna</div></div></div>
+ <div class=scr id=s2><div style="display:flex;gap:26px;align-items:center;padding:110px 38px 26px"><div style="width:128px;height:128px;border-radius:50%;background:#cfc6bc;display:grid;place-items:center;font-family:DM;font-size:66px;color:#8b7f76">?</div><div style="font-size:36px;font-weight:700">la.tua.attivita<div style="font-size:27px;font-weight:500;color:#7d7269;margin-top:6px">6 post · 41 follower</div></div></div><div style="margin:0 38px 26px;background:#e3dbd1;border-radius:24px;height:78px;display:grid;place-items:center;font-size:30px;font-weight:600">Ultimo post: 2 anni fa</div><div id=grid style="position:relative;height:610px"></div></div>
+ <div class=scr id=s3 style="background:#efe7db"><canvas id=pz width=600 height=640 style="position:absolute;left:0;top:0"></canvas><div style="position:absolute;left:0;right:0;top:0;height:300px;background:linear-gradient(#000a,#0000)"></div><div style="position:absolute;left:44px;top:112px;font-family:Anton,Inter;font-weight:900;font-size:76px;letter-spacing:-.04em;color:#fff6ea">CORNICIONE<div style="font-size:27px;font-weight:600;letter-spacing:0">Pizzeria napoletana</div></div><div style="position:absolute;left:44px;top:674px;font-size:40px;font-weight:700">Aperti stasera<div style="font-size:30px;font-weight:500;color:#7d7269;margin-top:6px">dalle 19:00 · forno a legna</div></div><div class=btn id=b3 style="top:812px">Prenota un tavolo</div><div class=tap id=t3 style="left:400px;top:868px"></div></div>
+ <div class=scr id=s4 style="background:#17100f;color:#fff6ea"><canvas id=hr width=600 height=760 style="position:absolute;left:0;top:0"></canvas><div style="position:absolute;left:0;right:0;top:0;height:760px;background:linear-gradient(#000a,#0000 35%,#0000 55%,#17100f)"></div><div style="position:absolute;left:44px;top:104px;right:44px;display:flex;justify-content:space-between;font-size:30px;font-weight:700"><span>La tua attività</span><span>Menù</span></div><div style="position:absolute;left:44px;top:600px;font-family:DM;font-size:92px;line-height:.94;letter-spacing:-.02em">Stasera<br><i>ti aspettiamo.</i></div><div class=btn id=b4 style="top:812px">Prenota un tavolo</div><div class=tap id=t4 style="left:400px;top:868px"></div></div>
+ <div style="position:absolute;left:210px;top:26px;width:180px;height:50px;border-radius:30px;background:#0b0909"></div>
+</div></div></div>
+<div id=front style="z-index:6">
+<div class=l data-s=posto data-w="posto 0 2"></div><div class=k data-s=posto data-w="posto 2 4" style="left:78px;top:418px;font-size:210px"></div><div class="l" data-s=posto data-w="posto 4 5" style="top:640px;left:84px"></div>
+<div class="l lui" data-s=cerco data-w="cerco 0 3" data-out=4.4></div><div class="l lui" data-s=cerco data-w="cerco 4 8"></div>
+<div class=l data-s=insta data-w="insta 0 2"></div><div class="k i" data-s=insta data-w="insta 2 3" style="left:0;right:0;text-align:center;top:450px;font-size:212px"></div>
+<div class="l lui" data-s=post data-w="post 0 2"></div><div class="k r i" data-s=post data-w="post 2 5" style="left:0;right:0;text-align:center;top:1140px;font-size:212px;text-shadow:0 20px 60px #000c,0 4px 14px #0009"></div>
+<div class=l data-s=chiuso data-w="chiuso 0 2"></div>
+<div class="l lui" data-s=altro data-w="altro 0 3"></div>
+<div class=l data-s=tu data-w="tu 0 2" style="top:420px;font-size:80px"></div><div class=l data-s=tu data-w="tu 2 5" style="top:520px;font-size:80px"></div>
+<div class=l data-s=bello data-w="bello 0 3"></div>
+<div class=nt id=op style="left:300px;top:1010px"><span class=ok style="width:30px;height:30px;background:#2fd07a;box-shadow:0 0 24px #2fd07a"></span><span>Tu, in questo momento<small>aperto, luci accese, gente dentro</small></span></div>
+<div class=nt id=n3 style="left:300px;top:1470px"><span class=ok><svg width=34 height=34 viewBox="0 0 24 24" fill=none stroke=#fff stroke-width=3.6 stroke-linecap=round stroke-linejoin=round><path d="M4 13l5 5L20 6"/></svg></span><span>Tavolo prenotato<small>Cornicione · stasera 20:30</small></span></div>
+<div class=nt id=n4 style="left:70px;top:1130px"><span class=ok><svg width=34 height=34 viewBox="0 0 24 24" fill=none stroke=#fff stroke-width=3.6 stroke-linecap=round stroke-linejoin=round><path d="M4 13l5 5L20 6"/></svg></span><span>Nuova prenotazione<small>Tavolo per 2 · 20:30</small></span></div>
+<div class=nt id=n5 style="left:400px;top:1290px"><span class=ok><svg width=34 height=34 viewBox="0 0 24 24" fill=none stroke=#fff stroke-width=3.6 stroke-linecap=round stroke-linejoin=round><path d="M4 13l5 5L20 6"/></svg></span><span>Nuova prenotazione<small>Tavolo per 4 · 21:00</small></span></div>
+<div class=nt id=n6 style="left:110px;top:1450px"><span class=ok><svg width=34 height=34 viewBox="0 0 24 24" fill=none stroke=#fff stroke-width=3.6 stroke-linecap=round stroke-linejoin=round><path d="M4 13l5 5L20 6"/></svg></span><span>Nuova prenotazione<small>Tavolo per 6 · 21:30</small></span></div>
+</div>
+<div id=hud><i id=hbar></i><span id=ht style="position:relative"></span><b id=hn></b></div>
+</div>
+<div class="sc cream" id=sassi>
+ <div style="position:absolute;left:84px;right:84px;top:236px;display:flex;justify-content:space-between;font-size:30px;font-weight:600" id=hd><span>Ferrara → Tutta Italia</span><span>@sassilab.it</span></div>
+ <div id=ln style="position:absolute;left:84px;top:296px;height:3px;background:#130d0c"></div>
+ <img id=lg src=logo.png style="position:absolute;left:84px;top:392px;width:912px">
+ <div class=t style="top:760px"><div class="b" data-w="sassi 2 3" style="font-size:250px"></div><div class="b i r" data-w="sassi 3 4" style="font-size:250px;margin-top:-10px"></div></div>
+ <div id=sv style="position:absolute;left:84px;right:84px;top:1270px;display:grid;grid-template-columns:1fr 1fr;column-gap:40px;font-size:40px;font-weight:600;letter-spacing:-.02em"></div>
+ <div id=cta style="position:absolute;left:84px;top:1480px;background:#c81e1e;color:#fff6ea;border-radius:70px;padding:30px 52px;font-weight:700;font-size:46px;letter-spacing:-.02em">Scrivici in DM</div>
+</div>
+
+<div id=rw style="position:absolute;inset:0;z-index:30;display:none"><div id=rl style="position:absolute;inset:0;background:repeating-linear-gradient(#0000 0 5px,#0005 5px 8px)"></div><div class="k i" id=opw style="left:0;right:0;text-align:center;top:790px;font-size:245px;color:#f4eee2;text-shadow:0 20px 80px #000">Oppure…</div></div>
+<div id=vig></div><div id=grain></div></div><script type=module src=main.js></script>
