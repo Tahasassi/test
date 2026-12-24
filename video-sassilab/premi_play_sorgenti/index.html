@@ -1,0 +1,30 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:Arc;src:url(node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2);font-weight:100 900;font-stretch:62% 125%}
+*{box-sizing:border-box;margin:0;padding:0}html,body{background:#000;overflow:hidden}
+#s{position:relative;width:1080px;height:1920px;overflow:hidden;background:#07080d;font-family:Arc;color:#fff}
+#s>*,.abs{position:absolute;left:0;top:0}.full{width:1080px;height:1920px}
+.t{width:1080px;padding:0 70px;font-weight:900;line-height:.93;letter-spacing:-.025em;white-space:nowrap}
+.t span{display:block;transform-origin:0 60%}
+#phone{width:640px;height:1290px;left:220px;top:590px;transform-style:preserve-3d}
+.scr{position:absolute;inset:0;border-radius:74px;background:#0a0a0b;overflow:hidden}
+#site{width:604px;height:2350px;background:#f7f1e8;color:#17110e;left:0;top:0;position:absolute}
+.cr{position:absolute;inset:18px;border-radius:58px;overflow:hidden;background:#f7f1e8}
+.btn{position:absolute;left:36px;width:532px;height:104px;border-radius:20px;background:#d2281f;color:#fff;font:800 40px Arc;display:flex;align-items:center;justify-content:center}
+#ed{background:#0d0e12}.trk{position:absolute;height:104px;border-radius:12px;overflow:hidden}
+.trk img{height:100%;display:block;float:left}
+</style><div id=s>
+<canvas id=c3 class=full width=1080 height=1920></canvas>
+<svg id=crack class=full viewBox="0 0 1080 1920" fill=none stroke=#fff></svg>
+<div id=web class=full style="background:#d2281f;perspective:2200px"><div class="t abs" id=tw style="top:215px"></div><div id=phone class=abs></div></div>
+<div id=ed class=full></div>
+<canvas id=vid class=full width=1080 height=1920></canvas>
+<canvas id=c4 class=full width=1080 height=1920></canvas>
+<div id=cards class=full style="perspective:2400px"></div>
+<div id=shade class=full></div>
+<div id=txt class=full></div>
+<div id=end class=full style="background:#fff"></div>
+<svg id=tri width=400 height=440 viewBox="-200 -220 400 440" style="overflow:visible"><path d="M-150 -196L176 -11Q194 0 176 11L-150 196Q-166 204 -166 186L-166 -186Q-166 -204 -150 -196Z" fill=#e0261c /></svg>
+<div id=flash class=full style="background:#fff"></div>
+</div>
+<script type=importmap>{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type=module src=main.js></script>
