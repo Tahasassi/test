@@ -1,0 +1,43 @@
+<meta charset=utf-8><style>@font-face{font-family:AS;font-weight:400;src:url(file:///tmp/claude-0/s/216845335802/scratchpad/rap/npm/fontsource-alfa-slab-one-6.0.1/package/files/alfa-slab-one-latin-400-normal.woff2)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#f3e8d8}</style><script src=../eroe.js></script><script src=../volto.js></script><script src=dati.js></script><body><div id=o></div><script>
+const U='#3a2216',Z='#d3271b',Q='#f3e8d8',M='#94705a',rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),eo=x=>1-Math.pow(1-cl(x),3),bk=x=>{x=cl(x);return 1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2)};
+const pt=(id,d,rr,bg,c)=>`<pattern id=${id} width=${d} height=${d} patternUnits=userSpaceOnUse patternTransform=rotate(45)><rect width=${d} height=${d} fill="${bg}"/><circle cx=${d/2} cy=${d/2} r=${rr} fill="${c}"/></pattern>`;
+const pal={n:'c',ink:U,p:Q,sh:'url(#w)',b:U,bM:M,bL:Q,lp:'url(#w)',lpD:U,h:U,hM:M,hL:Q,cap:Q,capD:'url(#w)',capL:M,g:U,gL:'url(#u)',gM:U,gR:Z,gi:Q,met:Q,sf:Q,air:Q,ir:'#7a5540'};
+const mc=document.createElement('canvas').getContext('2d'),larg=(t,s)=>{mc.font=`${s}px AS`;return mc.measureText(t).width};
+const memo={};const viso=(b,a,g)=>{b=Math.round(b*4)/4;a=Math.round(a*10)/10;g=Math.round(g/3)*3;const k=[b,a,g];return memo[k]??=volto(pal,{bocca:b,apri:a,gx:g})};
+const env=t=>{const i=Math.max(0,D.t.findIndex(x=>x>=t));let s=0;for(let j=-4;j<=4;j++)s+=D.e[Math.max(0,i+j)]||0;return s/9};
+const colpo=t=>{let v=0;for(const k of D.k)if(t>=k&&t<k+.3)v=Math.max(v,1-(t-k)/.3);return v*v};
+const palp=t=>{for(const b of[4.6,7.55,9.3,11.5,13.05,16.95,19.3]){const d=Math.abs(t-b);if(d<.09)return -.7}return null};
+const jinn=(x,fl,y,ap)=>`<g transform="translate(${x} ${y}) scale(${fl} 1)"><path fill="${U}" d="M-60 1900C-140 1400 150 1270 20 1120C-120 960-150 860-60 730C-90 640-60 560-110 470C-20 500 10 540 30 590C70 560 130 556 172 590C190 530 230 500 310 490C260 560 280 640 256 720C350 860 300 980 210 1090C120 1210 330 1400 260 1900Z"/><g transform="translate(0 ${768*(1-ap)}) scale(1 ${ap})"><path fill="${Q}" d="M-8 742C30 730 66 752 84 790C40 806 2 790-8 742ZM214 742C176 730 140 752 122 790C166 806 204 790 214 742Z"/></g><path d="M20 880C60 930 150 930 190 880C184 960 150 990 104 990C60 990 28 960 20 880Z" fill="${Q}"/><path d="M50 908l16 34 16-26 22 34 22-34 16 26 18-34" fill=none stroke="${U}" stroke-width=9 /></g>`;
+const onda=(y,am,l,ph,c,dy)=>{let p=`M-50 1980V${y}`;for(let x=-50;x<=1140;x+=30)p+=`L${x} ${(y+Math.sin(x/l+ph)*am+Math.abs(Math.sin(x/l/2+ph/2))*-am*.8).toFixed(1)}`;return`<path d="${p}V1980Z" fill="${c}"/>`};
+const volto2=(s,t)=>{const u=Math.floor(t*10+.01)/10,o=env(u+.05),n=Math.floor(u*10)%4;return s=='h'?'h1':s=='k'?'k1':s=='n'?(o>.5?'n1':'n2'):o<.47?'w2':n<2?'w1':'w3'};
+window.quadro=t=>{const F=Math.floor(t*30+.01),sm=Math.floor(F/3)%6; // tremolio di stampa ogni 3 fotogrammi
+let i=D.l.findIndex(l=>t<l.b);if(i<0)i=D.l.length-1;const l=D.l[i],q=t-l.a,p=cl(q/(l.b-l.a)),k=colpo(t),en=bk(q/.22);
+const v=cl((env(t)-.36)*1.9),pl=palp(t);let sun=[540,1070,455],X=540,Y=1350,S=1.075,rot=Math.sin(t*5)*.8,gx=0,ap=.36,bg='',mid='',fg='',push=1+.035*p;
+let SET='w';switch(l.s){
+case'luna':{const e=eo(q/.6);sun=[540,1900-830*e,470];Y=1290+1100*(1-eo((q-.06)/.55));S=.62;break}
+case'busto':S=.64;Y=1330;SET=i==4||i==12?'n':'w';sun=[540+(i%2?60:-60)*(p-.5),1080,480];break;
+case'lato':X=340;S=.8;Y=1330;sun=[790,1010,370];break;
+case'lato2':X=700;S=.8;Y=1330;SET='n';sun=[270,1010,370];break;
+case'vicino':S=.86;Y=1400;SET=i==3?'h':'n';sun=[540,1130,560];push=1+.06*p;break;
+case'salita':S=.62;Y=1290+520*(1-eo(q/.35));sun=[540,1070+300*(1-eo(q/.5)),470];break;
+case'fuoco':{S=.6;Y=1300;sun=[540,1070,430+18*k];const r=rnd(3+sm);for(let j=0;j<34;j++){const a=j/34*6.283,L=520+r()*110+k*60,w=.075,P=(z,d)=>`${540+Math.cos(z)*d} ${1070+Math.sin(z)*d}`;bg+=`<path d="M${P(a-w,425)}Q${P(a-.02,490)} ${P(a+.05,L)}Q${P(a+.07,480)} ${P(a+w,425)}Z" fill="${Z}"/>`}break}
+case'orologio':{S=.56;Y=1400;SET='n';sun=[540,1030,470];for(let j=0;j<12;j++){const a=j/12*6.283;mid+=`<path d="M${540+Math.sin(a)*(j%3?425:395)} ${1030-Math.cos(a)*(j%3?425:395)}L${540+Math.sin(a)*452} ${1030-Math.cos(a)*452}" stroke="${Q}" stroke-width=${j%3?10:20} />`}
+const a1=t*7,a2=t*.9;fg='';mid+=`<g stroke="${U}" stroke-linecap=round><path d="M540 1030L${540+Math.sin(a1)*400} ${1030-Math.cos(a1)*400}" stroke-width=17 /><path d="M540 1030L${540+Math.sin(a2)*300} ${1030-Math.cos(a2)*300}" stroke-width=30 /></g>`;gx=Math.sin(t*7)*12;break}
+case'occhi':{const d=l.w.find(w=>w[0]=='te5ouni')[2];if(t>=d){S=1.24;Y=1210;fg=`<path d="M-60-60H1140V742L-60 772Z" fill="${Q}"/><path d="M-60 772L1140 742" stroke="${U}" stroke-width=16 />`;X=540;sun=[540,1200,900];push=1+.05*cl((t-d)/1.6);const f=t-l.w.find(w=>w[0]=='3ini')[2];ap=f>0?.5:.3;gx=f<0?0:f<.45?13:f<.95?-13:0}else{S=.64;Y=1330;sun=[540,1080,480]}break}
+case'jnoun':{const z=l.w.find(w=>w[0]=='zouz')[2],j=l.w.find(w=>w[0]=='jnoun')[2],e=eo((t-z)/.45);bg=jinn(60,1.02,300+1250*(1-e),cl((t-j)/.12));mid=jinn(1020,-1.02,300+1250*(1-eo((t-z-.1)/.45)),cl((t-j-.06)/.12));S=.5;Y=1480;sun=[540,1110,430];gx=t<z?0:t<j?-13:(t<j+.35?13:0);ap=t<z?.36:.55;break}
+case'mare':{const e=eo(q/.5),s2=l.w.find(w=>w[0]=='men')[2];if(t<s2){S=.64;Y=1330;sun=[540,1080,480]}else{const z=t-s2;S=0;sun=[540,1130+z*42,430];const bx=300+z*190,by=1318+Math.sin(z*5)*13;mid=onda(1370,20,95,z*3,'url(#w)')+`<g transform="translate(${bx} ${by}) rotate(${Math.sin(z*5+.8)*4})"><path d="M-190-20C-130 60 120 66 214-46C120-18-80-8-190-20Z" fill="${U}"/>${[-120,-70,-22,28,78,128].map((x,j)=>`<path d="M${x-26} 4C${x-28}-44 ${x+28}-44 ${x+26} 0Z" fill="${U}"/><circle cx=${x} cy=${-56-(j%2)*7} r=18 fill="${U}"/>`).join('')}<path d="M-24-78c-2-26 50-26 48 0Z" transform="translate(6 -4)" fill="${Q}" stroke="${U}" stroke-width=5 /></g>`;fg=onda(1420,24,110,-z*3.4+1,U)+onda(1530,26,130,z*2.6,Z)+onda(1640,24,120,-z*3,U)}break}}
+
+const camera=`translate(540 1080) scale(${push}) translate(-540 -1080)`,bob=k*9;
+let tx='';const rows=[...new Set(l.w.map(w=>w[1]))];let vis=rows;
+// ogni riga occupa tutta la larghezza utile
+const dim=rows.map(r=>{const T=l.w.filter(w=>w[1]==r).map(w=>w[0]).join(' ');return Math.min(rows.length>2?168:rows.length>1?212:268,920/larg(T,100)*100)});let y=250;
+rows.forEach((r,ri)=>{const ws=l.w.filter(w=>w[1]==r),s=dim[ri],T=ws.map(w=>w[0]).join(' ');y+=s*.74;let x=540-larg(T,s)/2;const last=ri==rows.length-1;
+ws.forEach(w=>{const W=larg(w[0],s),z=t-w[2];if(z>=-.02){const e=bk((z+.034)/.13),sc=.7+.3*e,cx=x+W/2,cy=y-s*.35,ro=(1-cl(z/.15))*-5,tt=(f,dx,dy)=>`<text x=${x+dx} y=${y+dy} font-family=AS font-size=${s} fill="${f}">${w[0]}</text>`;tx+=`<g transform="rotate(${ro} ${cx} ${cy}) translate(${cx} ${cy}) scale(${sc}) translate(${-cx} ${-cy})">${tt(Q,s*.02,s*.018).replace('<text',`<text stroke="${Q}" stroke-width=${s*.17} stroke-linejoin=round`)}${tt(Z,s*.04,s*.037)}${tt(U,0,0)}</g>`}x+=W+larg(' ',s)});y+=s*.26+14});
+const firma=i==0?`<text x=540 y=192 text-anchor=middle font-family=AS font-size=44 fill="${U}">Lgass, CHERRIR</text>`:l.s=='mare'&&S==0?`<text x=540 y=1500 text-anchor=middle font-family=AS font-size=42 fill="${Q}">visual @ctrl__frame</text>`:'';
+const per=S?`<g transform="translate(${X} ${Y+bob}) rotate(${rot}) scale(${S}) translate(-1050 -1180)"><image width=2100 height=2850 href="../volti/${volto2(SET,t)}_2.png"/></g>`:'';
+return`<svg width=1080 height=1920 viewBox="0 0 1080 1920"><defs>${pt('w',11,3.2,Q,U)}${pt('u',11,3.3,Z,U)}<filter id=ru x=0 y=0 width=100% height=100%><feTurbulence type=fractalNoise baseFrequency=.045 numOctaves=2 seed=${sm+2} /><feDisplacementMap in=SourceGraphic scale=6 /></filter></defs><rect width=1080 height=1920 fill="${Q}"/><g filter=url(#ru)><g transform="${camera}">${l.s=='fuoco'?bg:''}<circle cx=${sun[0]} cy=${sun[1]} r=${sun[2]+k*12} fill="${Z}"/>${l.s=='fuoco'?'':bg}${mid}${per}${fg}</g>${tx}${firma}</g></svg>`};
+// grana di stampa pronta in 6 versioni
+(async()=>{await document.fonts.load('90px AS');document.body.insertAdjacentHTML('beforeend',`<svg id=g width=1080 height=1920 style="position:absolute;left:0;top:0"><filter id=bu><feTurbulence type=fractalNoise baseFrequency=.6 numOctaves=3 seed=5 /><feColorMatrix values="0 0 0 0 .95 0 0 0 0 .91 0 0 0 0 .85 0 0 0 -12 4.1"/></filter><rect width=1080 height=1920 filter=url(#bu) /></svg>`);document.title='ok'})();
+window.vai=async t=>{o.innerHTML=quadro(t);await Promise.all([...o.querySelectorAll('image')].map(e=>new Promise((k,x)=>{e.addEventListener('load',k);e.addEventListener('error',()=>x(Error('immagine')))})));await new Promise(k=>requestAnimationFrame(()=>requestAnimationFrame(k)))};
+</script>
