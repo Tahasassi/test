@@ -1,0 +1,3 @@
+const{chromium}=require('playwright');const[k,n,modo]=process.argv.slice(2);(async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files']}),p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log(e.message));await p.goto('file://'+__dirname+'/clip.html');await p.waitForFunction(()=>document.title=='ok');
+if(modo){let i=0;for(const t of modo.split(',')){if(i%n==k){await p.evaluate(t=>vai(t),+t);await p.screenshot({path:`${__dirname}/t${String(i).padStart(2,0)}.jpg`,type:'jpeg',quality:85})}i++}}
+else for(let f=+k+(+process.env.A||0);f<(+process.env.B||530);f+=+n){await p.evaluate(t=>vai(t),2.5+f/30);await p.screenshot({path:`${__dirname}/f/${String(f).padStart(4,0)}.jpg`,type:'jpeg',quality:96})}await b.close()})()
