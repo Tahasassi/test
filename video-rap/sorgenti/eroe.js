@@ -4,6 +4,7 @@ const cr=(p,n=14)=>{const o=[];for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i
 // tratto di pennino: sottile agli estremi
 const ink=(p,w,c,a=.15,b=.1)=>{const q=cr(p),L=[],M=[];q.forEach((z,i)=>{const t=i/(q.length-1),n=q[Math.min(i+1,q.length-1)],m=q[Math.max(i-1,0)];let dx=n[0]-m[0],dy=n[1]-m[1],l=Math.hypot(dx,dy)||1;const h=w/2*Math.max(a*(1-t)+b*t,Math.pow(Math.sin(Math.PI*t),.6));L.push([z[0]-dy/l*h,z[1]+dx/l*h]);M.unshift([z[0]+dy/l*h,z[1]-dx/l*h])});return`<path fill="${c}" d="M${[...L,...M].map(z=>z.map(v=>v.toFixed(1)).join(' ')).join('L')}Z"/>`};
 const sh=(p,c,x='')=>`<path fill="${c}" ${x} d="M${cr([...p,p[0]]).map(z=>z.map(v=>v.toFixed(1)).join(' ')).join('L')}Z"/>`;
+window.PEN={R,cr,ink,sh};
 window.eroe=(C,o={})=>{const r=R(12),K=C.ink;let s='';const ap=o.apri??.42,bocca=o.bocca??0,gx=o.gx??0;
 // cappellino, visiera in su
 s+=sh([[212,400],[205,300],[232,170],[300,70],[400,28],[505,52],[585,140],[622,260],[618,360],[560,420],[300,430]],C.cap);
