@@ -1,0 +1,67 @@
+<meta charset=utf-8><style>
+@font-face{font-family:RF;font-weight:1000;src:url(file:///tmp/claude-0/s/216845335802/scratchpad/rap/npm/fontsource-roboto-flex-6.0.1/package/files/roboto-flex-latin-1000-normal.woff2)}
+@font-face{font-family:PM;font-weight:400;src:url(file:///tmp/claude-0/s/216845335802/scratchpad/rap/npm/fontsource-permanent-marker-6.0.0/package/files/permanent-marker-latin-400-normal.woff2)}
+@font-face{font-family:BO;font-weight:400;src:url(file:///tmp/claude-0/s/216845335802/scratchpad/rap/npm/fontsource-bowlby-one-6.0.0/package/files/bowlby-one-latin-400-normal.woff2)}
+@font-face{font-family:LG;font-weight:400;src:url(file:///tmp/claude-0/s/216845335802/scratchpad/rap/npm/fontsource-league-gothic-6.0.1/package/files/league-gothic-latin-400-normal.woff2)}
+*{margin:0;box-sizing:border-box}body{width:3240px;display:flex}.f{position:relative;width:1080px;height:1920px;overflow:hidden;flex:none}.f>*{position:absolute}svg{left:0;top:0}
+text{paint-order:stroke;stroke-linejoin:round}</style>
+<svg width=0 height=0 style="position:absolute"><defs>
+<linearGradient id=sky x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color=#1b1c57 /><stop offset=.42 stop-color=#7b2f7a /><stop offset=.68 stop-color=#ee6a4d /><stop offset=.85 stop-color=#ffc46b /></linearGradient>
+<g id=spalle></g></defs></svg>
+<div class=f id=a1><svg id=A width=1080 height=1920></svg></div>
+<div class=f id=a2 style="background:#fff"></div>
+<div class=f id=a3><svg id=C width=1080 height=1920></svg></div>
+<script src=eroe.js></script><script>
+const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647,$=s=>document.querySelector(s);
+// personaggio di spalle, disegnato a mano (700x1000)
+function spalle(c){const r=rnd(41);let o=`<path d="M-60 1000C-50 760 20 690 150 655C230 632 262 610 268 560L432 560C440 610 470 632 550 655C680 690 750 760 760 1000Z" fill="${c.giacca}"/>
+<path d="M560 658C680 690 750 760 760 1000L640 1000C650 850 620 730 520 668Z" fill="${c.giaccaL}"/><path d="M-60 1000C-50 760 20 690 150 655L190 668C80 720 40 830 40 1000Z" fill="${c.giaccaD}"/>
+<path d="M60 790C200 752 500 752 640 790M350 770L350 1000M120 1000C126 900 128 840 118 776M580 1000C574 900 572 840 582 776" stroke="${c.ink}" stroke-width=5 fill=none />`;
+for(let i=0;i<26;i++){const x=600+r()*90,y=800+r()*70;o+=`<path d="M${x} ${y}l${-10+r()*20} ${20+r()*26}" stroke="${c.sfilo}" stroke-width=4 />`}
+o+=`<path d="M272 480L268 590C300 640 400 640 432 590L428 480Z" fill="${c.pelleD}"/><path d="M385 480L384 628C410 620 428 605 432 590L428 480Z" fill="${c.pelle}"/>
+<path d="M205 648C240 600 270 588 290 584C330 612 370 612 410 584C430 588 462 600 497 648C450 690 250 690 205 648Z" fill="${c.giaccaD}" stroke="${c.ink}" stroke-width=6 />
+<path d="M168 372c-34-10-46 26-34 62 10 34 30 52 50 44Z" fill="${c.pelleD}" stroke="${c.ink}" stroke-width=5 /><path d="M532 372c34-10 46 26 34 62-10 34-30 52-50 44Z" fill="${c.pelle}" stroke="${c.ink}" stroke-width=5 />
+<path d="M150 440c-14 4-16 20-8 32l10 30" stroke="#fff" stroke-width=15 stroke-linecap=round fill=none /><path d="M550 440c14 4 16 20 8 32l-10 30" stroke="#fff" stroke-width=15 stroke-linecap=round fill=none />
+<path d="M176 330C160 460 210 540 350 548C490 540 540 460 524 330C500 240 200 240 176 330Z" fill="${c.ink}"/>`;
+const N=[];for(let i=0;i<210;i++){const t=r()*Math.PI,k=.3+Math.sqrt(r())*.78,x=350-Math.cos(t)*188*k,y=355+Math.sin(t)*196*k;N.push([x,y,13+r()*17])}N.sort((a,b)=>a[1]-b[1]);
+for(const[x,y,R]of N){const a=r()*6.3;o+=`<circle cx=${x} cy=${y} r=${R} fill="${c.ink}"/><path d="M${x+Math.cos(a)*R*.72} ${y+Math.sin(a)*R*.72}A${R*.72} ${R*.72} 0 1 1 ${x+Math.cos(a+4.2)*R*.72} ${y+Math.sin(a+4.2)*R*.72}" fill=none stroke="${x>400?c.riccioL:c.riccio}" stroke-width=4.5 stroke-linecap=round />`}
+o+=`<path d="M160 372C130 130 230 40 350 40C470 40 570 130 540 372C500 392 470 398 452 398C450 300 410 262 350 262C290 262 250 300 248 398C230 398 200 392 160 372Z" fill="${c.capp}" stroke="${c.ink}" stroke-width=7 />
+<path d="M400 47C500 70 566 150 540 372C520 384 500 390 484 393C506 230 480 110 400 47Z" fill="${c.cappL}"/><path d="M160 372C136 170 200 80 262 58C200 140 190 260 206 388C188 384 172 378 160 372Z" fill="${c.cappD}"/>
+<path d="M350 42L350 262M262 60C222 140 216 250 236 396M438 60C478 140 484 250 464 396" stroke="${c.ink}" stroke-width=4 fill=none opacity=.75 /><ellipse cx=350 cy=40 rx=17 ry=9 fill="${c.cappL}" stroke="${c.ink}" stroke-width=5 />
+<path d="M242 366C300 384 400 384 458 366L456 402C400 418 300 418 244 402Z" fill="${c.cappD}" stroke="${c.ink}" stroke-width=6 /><rect x=330 y=378 width=40 height=32 rx=4 fill="${c.cappL}" stroke="${c.ink}" stroke-width=5 />`;return o}
+const notte={ink:'#0d0b2b',giacca:'#1a1947',giaccaL:'#7a3a6d',giaccaD:'#110f33',sfilo:'#ffb277',pelle:'#e88a58',pelleD:'#8f4358',capp:'#b9a4c8',cappL:'#ffe0b0',cappD:'#77669f',riccio:'#3a357a',riccioL:'#e07a62'};
+const bn={ink:'#0d0d0d',giacca:'#0d0d0d',giaccaL:'#8b8b8b',giaccaD:'#0d0d0d',sfilo:'#fff',pelle:'#fff',pelleD:'#b9b9b9',capp:'#fff',cappL:'#fff',cappD:'#b9b9b9',riccio:'#6a6a6a',riccioL:'#fff'};
+// citta di tetti generica
+function tetti(seed,y,h,fill,luce,fin){const r=rnd(seed);let x=-30,o='';while(x<1100){const w=90+r()*150,t=y-r()*h;o+=`<path d="M${x} 1920V${t}h${w}V1920Z" fill="${fill}"/><path d="M${x+w-12} 1920V${t}h12V1920Z" fill="${luce}"/>`;const k=r();
+if(k<.3)o+=`<path d="M${x+w*.2} ${t}a${w*.28} ${w*.3} 0 0 1 ${w*.56} 0Z" fill="${fill}"/><path d="M${x+w*.6} ${t-w*.26}a${w*.28} ${w*.3} 0 0 1 ${w*.16} ${w*.26}h${-w*.06}Z" fill="${luce}"/>`;
+else if(k<.65)o+=`<path d="M${x+w*.45} ${t}v-34" stroke="${fill}" stroke-width=6 /><path d="M${x+w*.45-26} ${t-58}a30 30 0 0 0 48 34Z" fill="${fill}"/><path d="M${x+w*.45-2} ${t-42}l16-20" stroke="${fill}" stroke-width=4 />`;
+else if(k<.85)o+=`<path d="M${x+w*.5} ${t}v-90m-24 14h48m-40 16h32" stroke="${fill}" stroke-width=5 fill=none />`;
+for(let j=0;j<3;j++)if(r()<.6)o+=`<rect x=${x+16+r()*(w-55)} y=${t+34+j*62} width=20 height=30 rx=${r()<.5?10:0} fill="${fin}"/>`;x+=w}return o}
+const nuv=(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s})" fill="${c}" d="M0 0c-8-34 38-52 60-30 14-46 88-50 104-6 34-22 74 2 68 34 40-6 60 24 44 40H-30C-54 26-30-4 0 0Z"/>`;
+(async()=>{await Promise.all(['1000 90px RF','90px PM','90px BO','90px LG'].map(f=>document.fonts.load(f)));
+// A: tetti
+{let r=rnd(9),st='';for(let i=0;i<70;i++)st+=`<circle cx=${r()*1080} cy=${r()*640} r=${1+r()*2.6} fill=#fff opacity=${.3+r()*.7} />`;
+A.innerHTML=`<rect width=1080 height=1920 fill=url(#sky) />${st}<circle cx=700 cy=960 r=345 fill=#ffe6ae /><circle cx=700 cy=960 r=345 fill=none stroke=#ffd08a stroke-width=16 opacity=.7 /><circle cx=600 cy=850 r=52 fill=#f8d18f /><circle cx=850 cy=1000 r=78 fill=#f8d18f /><circle cx=840 cy=800 r=30 fill=#f8d18f />
+${nuv(20,1040,1.7,'#c24d6b')}${nuv(730,1215,1.75,'#d8605c')}${nuv(-40,1120,1.9,'#e98257')}${tetti(5,1290,120,'#7c2f6b','#f08a5a','#ffcf7a')}${tetti(23,1430,130,'#3c1f5c','#b34a68','#ffcf7a')}${tetti(77,1590,110,'#1a1444','#51306f','#ffb95e')}
+<text x=56 y=425 font-family=RF font-weight=1000 font-size=232 letter-spacing=-10 fill=#fff transform="skewX(-8)" style="transform-origin:56px 425px">Wallit</text><text x=66 y=560 font-family=RF font-weight=1000 font-size=101 letter-spacing=-3 fill=#ffd98f style="transform:skewX(-8deg);transform-origin:66px 560px">jeld 3la 3dham</text>
+<g transform="translate(118 690) scale(1.03)">${eroe(PAL.notte)}</g>`}
+// B: vignette
+{const P=[['0,0 1080,0 1080,520 0,680',0],['0,704 1080,544 1080,1080 0,1200',1],['0,1224 560,1162 470,1920 0,1920',2],['586,1159 1080,1104 1080,1920 496,1920',3]];const S=document.querySelector('#a2');
+const linee=(cx,cy,n,sd,c,r0)=>{const r=rnd(sd);let o='';for(let i=0;i<n;i++){const a=i/n*6.283+r()*.04,w=.006+r()*.016,q=r0*(1+r()*.5);o+=`<path d="M${cx+Math.cos(a)*q} ${cy+Math.sin(a)*q}L${cx+Math.cos(a-w)*1900} ${cy+Math.sin(a-w)*1900}L${cx+Math.cos(a+w)*1900} ${cy+Math.sin(a+w)*1900}Z" fill="${c}"/>`}return o};
+const D=[`<rect width=1080 height=1920 fill=#138a78 />${linee(300,520,110,3,'#0d6a5c',240)}<circle cx=830 cy=330 r=250 fill=#fff /><g transform="translate(590 95) scale(.56)">${eroe(PAL.manga,{gx:4})}</g>`,
+`<rect width=1080 height=1920 fill=#fff /><g transform="rotate(-8 540 870) translate(-690 -430) scale(2.68)">${eroe({...PAL.manga,n:"m2"})}</g>`,
+`<rect width=1080 height=1920 fill=#f08a12 />${linee(260,1560,90,8,'#0d0d0d',330)}<g transform="rotate(5 260 1560) translate(-420 540) scale(1.42)">${eroe({...PAL.manga,n:"m3"},{bocca:1})}</g>`,
+`<rect width=1080 height=1920 fill=#0d0d0d />`];
+let o='<defs>'+P.map(([p],i)=>`<clipPath id=k${i}><polygon points="${p}"/></clipPath>`).join('')+'</defs>';P.forEach(([p],i)=>o+=`<g clip-path=url(#k${i})>${D[i]}</g><polygon points="${p}" fill=none stroke=#0d0d0d stroke-width=12 />`);
+const T=(x,y,s,t,f,r,sk='#fff',w=0)=>`<text x=${x} y=${y} font-family=BO font-size=${s} fill="${f}" stroke="${sk}" stroke-width=${w} transform="rotate(${r} ${x} ${y})">${t}</text>`;
+o+=T(50,330,128,'n5arrej',"#fff",-8,'#0d0d0d',26)+T(60,470,104,'el tma3',"#ffd21f",-8,'#0d0d0d',24)+T(618,1350,96,'men',"#fff",-6)+T(604,1480,112,'west',"#fff",-6)+T(560,1650,102,'l7arra9',"#f08a12",-6);
+S.innerHTML=`<svg width=1080 height=1920>${o}</svg>`}
+// C: jnoun
+{const fumo=(x,fl,c1,c2,c3)=>`<g transform="translate(${x} 0) scale(${fl} 1)"><path fill="${c1}" d="M-60 1720C-140 1400 150 1270 20 1120C-120 960-150 860-60 730C-90 640-60 560-110 470C-20 500 10 540 30 590C70 560 130 556 172 590C190 530 230 500 310 490C260 560 280 640 256 720C350 860 300 980 210 1090C120 1210 330 1400 260 1720Z"/><path fill="${c2}" d="M20 1720C-20 1400 190 1260 80 1110C0 990-60 880 10 760C60 700 160 700 205 760C262 860 230 960 160 1060C80 1190 240 1400 180 1720Z"/>
+<path fill="${c3}" d="M-8 742C30 730 66 752 84 790C40 806 2 790-8 742ZM214 742C176 730 140 752 122 790C166 806 204 790 214 742Z"/><path d="M20 880C60 930 150 930 190 880C184 960 150 990 104 990C60 990 28 960 20 880Z" fill="${c3}"/><path d="M50 908l16 34 16-26 22 34 22-34 16 26 18-34" fill="none" stroke="${c1}" stroke-width=9 stroke-linejoin=round /></g>`;
+const r=rnd(4);let br='';for(let i=0;i<46;i++)br+=`<circle cx=${r()*1080} cy=${520+r()*1200} r=${2+r()*7} fill=${r()<.5?'#f3fbe9':'#f59a23'} />`;
+C.innerHTML=`<rect width=1080 height=1920 fill=#0b3b36 /><circle cx=520 cy=1000 r=620 fill=#0f4a43 /><circle cx=520 cy=1000 r=440 fill=#15655a />${fumo(78,1.1,'#06201d','#0f4a43','#f59a23')}${fumo(1002,-1.1,'#06201d','#0f4a43','#f59a23')}${br}
+<g transform="rotate(-9 540 1500) translate(158 800) scale(.95)">${eroe(PAL.verde)}</g><path d="M0 1920V1500C70 1450 150 1470 210 1540C280 1620 420 1660 540 1640C660 1620 760 1650 850 1580C920 1520 1000 1450 1080 1490V1920Z" fill=#06201d />
+<g font-family=PM text-anchor=middle fill=#f3fbe9 stroke=#06201d stroke-width=22><text x=540 y=330 font-size=210 transform="rotate(-4 540 330)">N5arrej</text><text x=540 y=478 font-size=128 fill=#f59a23 transform="rotate(-4 540 478)">zouz jnoun</text></g><text x=540 y=1790 text-anchor=middle font-family=PM font-size=128 fill=#f3fbe9 stroke=#06201d stroke-width=22 transform="rotate(-3 540 1790)">men ra9i</text>`}
+await Promise.all([...document.querySelectorAll('image')].map(i=>i.decode?.().catch(()=>{})));document.title='ok'})()
+</script>
