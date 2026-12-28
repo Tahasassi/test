@@ -1,0 +1,10 @@
+<meta charset="utf-8"><style>@font-face{font-family:T;src:url(file:///home/user/test/video-pizzeria/sito_interattivo/fonts/titoli.woff2)}@font-face{font-family:S;src:url(file:///home/user/test/video-pizzeria/sito_interattivo/fonts/testo.woff2);font-weight:100 900}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;font-family:S}
+.c{position:absolute;top:150px;left:0;width:1080px;text-align:center;font:700 58px/1.42 S;color:#14100e;display:none}.c span{background:#fff;padding:9px 26px 12px;border-radius:18px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#e{position:absolute;inset:0;background:#c9261b;color:#fff;display:none}#e *{position:absolute;left:84px}
+#a{top:270px;font:700 62px/1.1 S}#b{top:372px;font:400 158px/.94 T;letter-spacing:-.01em}#d{top:900px;background:#ffc234;color:#1c1511;font:700 54px/1 S;padding:36px 48px;border-radius:60px}#f{top:1066px;font:600 42px/1 S}
+#p{left:270px!important;top:1130px;width:1150px;filter:drop-shadow(0 30px 40px #0007)}</style>
+<div class="c"><span>Immagina la tua pizzeria così</span></div><div class="c"><span>Il menù si sfoglia con un dito</span></div><div class="c"><span>Il cliente sceglie cosa aggiungere</span></div><div class="c"><span>E prenota da solo, 24 ore su 24</span></div>
+<div id="e"><img id="p" src="file:///home/user/test/video-pizzeria/sito_interattivo/img/pomodorini.webp"><p id="a">Hai un ristorante?</p><p id="b">Ti facciamo noi il sito.</p><p id="d">Scrivici PIZZA in DM</p><p id="f">@sassilab.it</p></div>
+<script>const cl=x=>Math.min(1,Math.max(0,x)),E=x=>1-(1-cl(x))**3;function cap(i){document.querySelectorAll('.c').forEach((c,k)=>c.style.display=k==i?'block':'none')}
+function end(t){document.querySelector('#e').style.display='block';const g=(i,s,y)=>{const q=E((t-s)/.45),e=document.getElementById(i);e.style.opacity=q;e.style.transform=`translateY(${(1-q)*y}px)`};g('a',0,40);g('b',.12,60);g('d',.75,50);g('f',1,30);document.querySelector('#p').style.transform=`translateY(${(1-E(t/.8))*700}px) rotate(${-60+70*E(t/1.1)+t*9}deg)`}</script>

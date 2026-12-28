@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>La tua pizzeria</title>
+<meta name="claude:search" content="Sito dimostrativo di una pizzeria da usare con un dito: si scorre in verticale tra quattro pizze fotografate dall'alto, si aggiungono pomodorini e basilico, si sceglie l'orario e si prenota un tavolo. Colori pieni, titoli grandi. Menù digitale interattivo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Titoli;src:url(fonts/titoli.woff2)}
+@font-face{font-family:Testo;src:url(fonts/testo.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#17120f}
+#app{--u:calc(min(100vw,100vh*.4621)/390);position:absolute;inset:0;margin:auto;width:calc(390*var(--u));height:calc(844*var(--u));overflow:hidden;font:500 calc(16*var(--u))/1.35 Testo,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+#bg,.s{position:absolute;inset:0}.s{will-change:transform}
+header{position:absolute;z-index:5;top:calc(50*var(--u));left:calc(24*var(--u));right:calc(24*var(--u));display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:calc(17*var(--u))}
+header i{width:calc(30*var(--u));height:calc(12*var(--u));border:solid currentColor;border-width:calc(3*var(--u)) 0}
+h1,h2{font:400 calc(62*var(--u))/.92 Titoli,serif;position:absolute;top:calc(96*var(--u));left:calc(24*var(--u));right:calc(10*var(--u));letter-spacing:-.01em}
+.pz{position:absolute;left:50%;top:calc(415*var(--u));width:calc(440*var(--u));height:calc(440*var(--u));margin:calc(-220*var(--u))}
+.pz img.p{width:100%;height:100%;display:block;filter:drop-shadow(0 calc(14*var(--u)) calc(16*var(--u)) #0007)}
+.pz .t{position:absolute;filter:drop-shadow(0 calc(3*var(--u)) calc(3*var(--u)) #0008)}
+.in{position:absolute;left:calc(24*var(--u));top:calc(660*var(--u));width:calc(175*var(--u));font-size:calc(15*var(--u))}
+.in b{display:block;font:400 calc(40*var(--u))/1.1 Titoli}
+.add{position:absolute;right:calc(18*var(--u));z-index:4;height:calc(48*var(--u));padding:0 calc(20*var(--u));border:0;border-radius:calc(24*var(--u));background:#fff;color:#1c1511;font:700 calc(16*var(--u)) Testo}
+.add.on{background:#1c1511;color:#fff}
+.sl{position:absolute;left:calc(24*var(--u));right:calc(24*var(--u));height:calc(74*var(--u));border:0;border-top:calc(2*var(--u)) solid #1c1511;background:none;color:inherit;text-align:left;font:400 calc(38*var(--u)) Titoli;padding:0 calc(16*var(--u));display:flex;align-items:center;gap:calc(18*var(--u))}
+.sl small{font:600 calc(15*var(--u)) Testo}.sl.on{background:#1c1511;color:#ffc234}
+.go{position:absolute;left:calc(24*var(--u));right:calc(24*var(--u));top:calc(412*var(--u));height:calc(88*var(--u));border:0;border-radius:calc(44*var(--u));background:#c9261b;color:#fff;font:700 calc(24*var(--u)) Testo;text-align:left;padding:0 calc(34*var(--u))}
+.p2{position:absolute;left:calc(24*var(--u));top:calc(250*var(--u));font-weight:600;font-size:calc(22*var(--u));line-height:1.3}
+#ok{position:absolute;inset:0;z-index:9;background:#c9261b;clip-path:circle(0)}
+#ok h2{top:calc(120*var(--u));font-size:calc(66*var(--u))}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style></head><body><div id="app"><div id="bg"></div><header><span>La tua pizzeria</span><i></i></header><main id="m"></main>
+<div id="ok"><h2>Tavolo prenotato</h2><p class="p2" style="top:calc(262*var(--u))">Stasera, <span id="ora">20:30</span><br>Ti aspettiamo.</p><div class="pz" style="top:calc(650*var(--u))"><img class="p" src="img/pomodorini.webp" alt=""></div></div></div>
+<script>{
+const $=s=>document.querySelector(s),C=['#1d5138','#f0a81c','#2b3a78','#c9261b','#ffc234','#ffc234'];
+const P=[['Estiva','pomodorini','Fiordilatte, pomodorini gialli e rossi, basilico','9 €'],['Salame piccante','piccante','Mozzarella, salame piccante, peperoncino verde','9 €'],['Funghi e carciofi','carciofi','Champignon, carciofi, olive nere, aneto','10 €'],['Bufala','bufala','Pomodoro, mozzarella di bufala, basilico','11 €']];
+const O=['19:30','20:00','20:30','21:00'];
+$('#m').innerHTML=P.map((q,i)=>`<section class="s"${i==1?' style="color:#1c1511"':''}><h1>${q[0]}</h1><div class="pz"><img class="p" src="img/${q[1]}.webp" alt="${q[0]}" draggable="false"></div><p class="in"><b>${q[3]}</b>${q[2]}</p>${i==3?'<button class="add" id="a0" style="top:calc(512*var(--u))">Pomodorini +</button><button class="add" id="a1" style="top:calc(570*var(--u))">Basilico +</button>':''}</section>`).join('')+
+`<section class="s" style="color:#1c1511"><h2>A che ora vieni?</h2><p class="p2" style="top:calc(232*var(--u));font-size:calc(18*var(--u))">Stasera, tavolo per 2</p>${O.map((o,i)=>`<button class="sl" style="top:calc(${350+i*78}*var(--u))">${o}<small>${i==3?'ultimo tavolo':'libero'}</small></button>`).join('')}</section>
+<section class="s" style="color:#1c1511"><h2>Tutto giusto?</h2><p class="p2">Tavolo per 2<br>Stasera, <span id="o2">20:30</span></p><button class="go">Prenota</button></section>`;
+const S=[...document.querySelectorAll('.s')],hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const box=S[3].querySelector('.pz'),T=[];
+[['pomodoro',0,[[30,30],[62,24],[74,52],[56,70],[28,62],[44,44],[42,18],[70,72]]],['basilico',1,[[38,34],[66,38],[60,60],[34,54],[50,20],[48,76]]]].forEach(([n,g,a])=>a.forEach(([x,y],k)=>{const e=new Image;e.src=`img/${n}${k%(g?2:3)+1}.webp`;e.className='t';const w=n=='basilico'?17:12;e.style.cssText=`width:${w}%;left:${x-w/2}%;top:${y-w/2}%`;box.append(e);T.push([e,g,k,(k*77+g*40)%360])}));
+let st={p:0,a:[0,0],slot:-1,ok:0,ox:.5,oy:.55};
+function draw(){const p=cl(st.p,-.2,5.15);
+ S.forEach((s,i)=>{const d=i-p;s.style.visibility=Math.abs(d)<1.05?'':'hidden';
+  if(i<4){const z=s.querySelector('.pz'),h=s.children[0],n=s.querySelector('.in');s.style.transform='none';z.style.transform=`translateY(${d*135}%) rotate(${d*-150+(i-2)*7}deg) scale(${1-Math.abs(d)*.12})`;h.style.transform=`translateY(${d*330}%)`;n.style.transform=`translateY(${d*280}%)`;h.style.opacity=n.style.opacity=cl(1-Math.abs(d)*2.1);s.querySelectorAll('.add').forEach(b=>{b.style.transform=`translateX(${Math.abs(d)*170}%)`})}
+  else s.style.transform=`translateY(${d*100}%)`});
+ const i=cl(Math.floor(p),0,4),f=cl((p-i-.25)*2),A=hex(C[i]),B=hex(C[i+1]);$('#bg').style.background=`rgb(${A.map((a,k)=>a+(B[k]-a)*f)})`;$('header').style.opacity=p>4?cl(Math.abs(p-4.5)*4-1):1;$('header').style.color=p>3.55||(p>.55&&p<1.55)?'#1c1511':'#fff';
+ T.forEach(([e,g,k,r])=>{const t=cl((st.a[g]-k*.055)/.42),b=t<1?1-(1-t)**2:1;e.style.opacity=t>0?1:0;e.style.transform=`translate(${(1-b)*(k%2?60:-60)}%,${-(1-b)*420}%) rotate(${r+(1-b)*160}deg) scale(${1+(1-b)*1.1})`});
+ ['#a0','#a1'].forEach((q,g)=>{const b=$(q),on=st.a[g]>0;b.classList.toggle('on',on);b.textContent=(g?'Basilico ':'Pomodorini ')+(on?'✓':'+')});
+ document.querySelectorAll('.sl').forEach((b,i)=>b.classList.toggle('on',i==st.slot));if(st.slot>=0)$('#ora').textContent=$('#o2').textContent=O[st.slot];
+ const e=1-(1-cl(st.ok))**3;$('#ok').style.clipPath=`circle(${e*135}% at ${st.ox*100}% ${st.oy*100}%)`;$('#ok .pz').style.transform=`rotate(${-40*(1-e)}deg)`}
+window.stato=o=>{Object.assign(st,o);draw()};draw();
+if(!location.hash.includes('video')){
+ const go=(set,ms,done)=>{const t0=performance.now(),f=n=>{const t=cl((n-t0)/ms);set(t);draw();t<1?requestAnimationFrame(f):done&&done()};requestAnimationFrame(f)};
+ let y0=null,p0,mv=0,tk=0,H=()=>$('#app').clientHeight;
+ const snap=q=>{q=cl(q,0,5);const a=st.p,k=++tk,t0=performance.now(),f=n=>{if(k!=tk)return;const t=cl((n-t0)/520);st.p=a+(q-a)*(1-(1-t)**4);draw();t<1&&requestAnimationFrame(f)};requestAnimationFrame(f)};
+ const app=$('#app');
+ app.onpointerdown=e=>{if(st.ok)return;y0=e.clientY;p0=st.p;mv=0;tk++};
+ addEventListener('pointermove',e=>{if(y0===null)return;mv=(y0-e.clientY)/H();st.p=p0+mv*1.3;draw()});
+ const up=()=>{if(y0===null)return;y0=null;snap(Math.round(p0)+(mv>.07?1:mv<-.07?-1:0))};addEventListener('pointerup',up);addEventListener('pointercancel',up);
+ let w=0;addEventListener('wheel',e=>{if(st.ok||Date.now()-w<650||Math.abs(e.deltaY)<8)return;w=Date.now();snap(Math.round(st.p)+Math.sign(e.deltaY))},{passive:true});
+ addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(d&&!st.ok)snap(Math.round(st.p)+d)});
+ const tap=f=>e=>{if(Math.abs(mv)<.02)f(e)};
+ [0,1].forEach(g=>$('#a'+g).onclick=tap(()=>st.a[g]?(st.a[g]=0,draw()):go(t=>st.a[g]=.01+t,900)));
+ document.querySelectorAll('.sl').forEach((b,i)=>b.onclick=tap(()=>{st.slot=i;draw();setTimeout(()=>snap(5),420)}));
+ $('.go').onclick=tap(()=>{if(st.slot<0)st.slot=2;go(t=>st.ok=t,650)});$('#ok').onclick=()=>{Object.assign(st,{p:0,a:[0,0],slot:-1,ok:0});draw()};
+}}
+</script></body></html>
